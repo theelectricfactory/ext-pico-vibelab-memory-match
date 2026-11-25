@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ backup and device transfer rules: the defaults apply.
+     See https://developer.android.com/about/versions/12/backup-restore#xml-changes -->
+<data-extraction-rules>
+    <cloud-backup />
+</data-extraction-rules>

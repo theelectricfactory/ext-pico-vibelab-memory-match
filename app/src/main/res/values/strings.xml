@@ -1,0 +1,74 @@
+<resources>
+    <string name="app_name">Memory Match</string>
+
+    <!-- Menu panel -->
+    <string name="menu_title">Choose a difficulty</string>
+    <string name="menu_subtitle">Find every pair as fast as you can.</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+    <!-- Under the number in a difficulty's chip: "6 PAIRS". -->
+    <string name="difficulty_pairs_label">PAIRS</string>
+    <!-- %1$d pairs, %2$d columns, %3$d rows. -->
+    <string name="difficulty_details">%1$d pairs · %2$d×%3$d grid</string>
+    <string name="start_title">Start Game!</string>
+    <!-- %1$s difficulty name, %2$d pairs. -->
+    <string name="start_subtitle">%1$s · %2$d pairs</string>
+    <string name="settings_title">Settings</string>
+
+    <!-- Quit: on the menu and the win panel it closes the game; during a round it leaves the round. -->
+    <string name="quit_title">Quit</string>
+
+    <!-- The question before quitting. Asked on the menu and the win panel, where Quit closes the game,
+         and during a round, where it leaves the round. -->
+    <string name="confirm_quit_title">Quit the game?</string>
+    <string name="confirm_quit_subtitle">The game will close.</string>
+    <string name="confirm_leave_title">Leave this round?</string>
+    <string name="confirm_leave_subtitle">Your progress in this round will be lost.</string>
+    <string name="keep_playing_title">Keep playing</string>
+    <string name="keep_playing_subtitle">Back to the game</string>
+    <!-- Under the settings' title when they are opened during a round. -->
+    <string name="settings_paused">The game is paused.</string>
+
+    <!-- Labels over the stats' values. -->
+    <string name="stat_pairs">SOLVED PAIRS</string>
+    <string name="stat_timer">TIMER</string>
+    <string name="stat_your_time">YOUR TIME</string>
+    <string name="stat_best">PERSONAL BEST</string>
+    <!-- The tag after the pair count while pairs are being found in a row. %1$d pairs in a row. -->
+    <string name="combo_tag">Combo x%1$d</string>
+
+    <!-- Win panel -->
+    <string name="win_title">You Win!</string>
+    <!-- %1$d pairs. -->
+    <string name="win_subtitle">All %1$d pairs found — amazing memory!</string>
+    <string name="new_record">New record!</string>
+    <string name="play_again_title">Play Again!</string>
+    <!-- %1$s difficulty name. -->
+    <string name="play_again_subtitle">Same difficulty · %1$s</string>
+    <string name="go_to_menu_title">Menu</string>
+
+    <!-- Settings (shown in place of the menu) -->
+    <string name="settings_language">LANGUAGE</string>
+    <!-- The gradient backdrop around the player, on or off. -->
+    <string name="settings_background">BACKGROUND</string>
+    <string name="toggle_on">ON</string>
+    <string name="toggle_off">OFF</string>
+    <string name="settings_music">MUSIC</string>
+    <string name="settings_effects">SOUND EFFECTS</string>
+    <string name="how_to_title">How to play</string>
+    <string name="back_title">Back</string>
+
+    <!-- How to play (shown in place of the menu the first time, and from Settings) -->
+    <string name="how_to_step_1">Tap a cube to open it and see the object inside.</string>
+    <string name="how_to_step_2">Open a second cube. Same object? That\'s a pair!</string>
+    <string name="how_to_step_3">Not a pair? Both close again. Remember where they were.</string>
+    <string name="how_to_step_4">Find pairs in a row for combos!</string>
+    <string name="how_to_done_title">Got it!</string>
+    <string name="how_to_done_subtitle">Let\'s play</string>
+
+    <!-- The language choice in Settings. Each option is written in its own language, so it reads the
+         same whatever the app is showing. -->
+    <string name="language_english" translatable="false">EN</string>
+    <string name="language_chinese" translatable="false">中文</string>
+</resources>

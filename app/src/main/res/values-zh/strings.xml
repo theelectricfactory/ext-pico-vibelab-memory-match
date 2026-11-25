@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simplified Chinese. Every character used here must be in res/font/noto_sans_sc.ttf, a subset of
+     Noto Sans SC cut to the characters of the app's strings: a new character needs the font cut
+     again. -->
+<resources>
+    <string name="app_name">记忆翻翻乐</string>
+
+    <string name="menu_title">选择难度</string>
+    <string name="menu_subtitle">尽快找出所有配对！</string>
+    <string name="difficulty_easy">简单</string>
+    <string name="difficulty_medium">中等</string>
+    <string name="difficulty_hard">困难</string>
+    <string name="difficulty_pairs_label">对</string>
+    <string name="difficulty_details">%1$d 对 · %2$d×%3$d 方格</string>
+    <string name="start_title">开始游戏！</string>
+    <string name="start_subtitle">%1$s · %2$d 对</string>
+    <string name="settings_title">设置</string>
+
+    <string name="quit_title">退出</string>
+
+    <string name="confirm_quit_title">退出游戏？</string>
+    <string name="confirm_quit_subtitle">游戏将会关闭。</string>
+    <string name="confirm_leave_title">离开本局？</string>
+    <string name="confirm_leave_subtitle">本局的进度将会丢失。</string>
+    <string name="keep_playing_title">继续游戏</string>
+    <string name="keep_playing_subtitle">回到游戏</string>
+    <string name="settings_paused">游戏已暂停。</string>
+
+    <string name="stat_pairs">已配对</string>
+    <string name="stat_timer">计时</string>
+    <string name="stat_your_time">你的用时</string>
+    <string name="stat_best">个人最佳</string>
+    <string name="combo_tag">连击 x%1$d</string>
+
+    <string name="win_title">你赢了！</string>
+    <string name="win_subtitle">%1$d 对全部找到，记忆力超棒！</string>
+    <string name="new_record">新纪录！</string>
+    <string name="play_again_title">再玩一次！</string>
+    <string name="play_again_subtitle">相同难度 · %1$s</string>
+    <string name="go_to_menu_title">菜单</string>
+
+    <string name="settings_language">语言</string>
+    <string name="settings_background">背景</string>
+    <string name="toggle_on">开</string>
+    <string name="toggle_off">关</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_effects">音效</string>
+    <string name="how_to_title">玩法说明</string>
+    <string name="back_title">返回</string>
+
+    <string name="how_to_step_1">点击方块，打开它，看看里面的物品。</string>
+    <string name="how_to_step_2">再打开一个方块。物品相同？配对成功！</string>
+    <string name="how_to_step_3">没配上？两个方块会合上，记住它们的位置。</string>
+    <string name="how_to_step_4">连续配对可获得连击！</string>
+    <string name="how_to_done_title">明白了！</string>
+    <string name="how_to_done_subtitle">开始玩吧</string>
+</resources>

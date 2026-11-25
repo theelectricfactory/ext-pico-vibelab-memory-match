@@ -1,0 +1,653 @@
+#usda 1.0
+(
+    customLayerData = {
+        string Copyright = "Copyright 2022 - 2024 PICO. All rights reserved."
+        string RuntimeVersion = "Runtime V6.1.0.0.rls.25"
+        string Version = "Spatial Editor V6.1.7"
+    }
+    defaultPrim = "Root"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Root"
+{
+    reorder nameChildren = ["MemoryCube", "Objects"]
+    token visibility = "inherited"
+
+    def "MemoryCube" (
+        prepend references = @../MemoryCube.usdz@
+    )
+    {
+        float3[] extent = [(-14.542015, -13.460003, -14.352497), (14.542015, 13.459999, 14.352497)]
+        token visibility = "invisible"
+        quatf xformOp:orient = (0.7071065, 0, -0.70710707, 0) (
+            customData = {
+                float3 euler = (0, -90.00005, 0)
+            }
+        )
+        float3 xformOp:scale = (0.004999996, 0.005, 0.004999996)
+        float3 xformOp:translate = (0, 0, 0)
+
+        over "Materials"
+        {
+            over "PlatformM"
+            {
+                over "PreviewSurface"
+                {
+                    float inputs:clearcoat = 1
+                    float inputs:clearcoat.connect = None
+                    float inputs:clearcoatRoughness = 0.05
+                    float inputs:clearcoatRoughness.connect = None
+                    float inputs:roughness = 0.25
+                    float inputs:roughness.connect = None
+                }
+            }
+        }
+    }
+
+    def Xform "Objects"
+    {
+        reorder nameChildren = ["watermelon", "strawberry", "raspberry", "pretzel", "pear", "peach", "orange", "mango", "loaf", "lemon", "grapes", "croissant", "cinnamon", "cherries", "bread", "braidedBun", "apple", "banana"]
+        quatf xformOp:orient = (1, 0, 0, 0) (
+            customData = {
+                float3 euler = (0, 0, 0)
+            }
+        )
+        float3 xformOp:scale = (1, 1, 1)
+        float3 xformOp:translate = (-0.0060463697, -0.03140712, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+        def "watermelon" (
+            prepend references = @../watermelon.usdz@
+        )
+        {
+            float3[] extent = [(-0.045148186, 0, -0.045132715), (0.045148186, 0.09595068, 0.045132715)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.008462004, -0.020082701, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "watermelon_mat_PBS"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.000008892396, 0.000008892395, 0.0000088923925) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                        float inputs:emissiveIntensity = -10
+                        float inputs:metallic = 0
+                        float inputs:metallic.connect = </Root/Objects/watermelon/Materials/watermelon_mat_PBS/metallicTexture.outputs:b>
+                        float inputs:roughness = 1
+                        float inputs:roughness.connect = </Root/Objects/watermelon/Materials/watermelon_mat_PBS/roughnessTexture.outputs:g>
+                    }
+
+                    over "roughnessTexture"
+                    {
+                        float4 inputs:fallback = (0.5, 0.5, 0.5, 1)
+                        asset inputs:file = @../../.Library/watermelon_1791902459369/0/171260287624675340.png@
+                        custom float spatial:AnisotropyLevel = 1
+                        custom int spatial:Col = 1
+                        custom float spatial:CompressionQuality = 0
+                        custom token spatial:CubeMapMode = "Auto"
+                        custom bool spatial:GenerateMipmap = 1
+                        custom token spatial:MaxSize = "MaxSize_512"
+                        custom token spatial:MipmapFilter = "Mitchell"
+                        custom token spatial:MipmapMode = "Default"
+                        custom token spatial:ResizeFilter = "Mitchell"
+                        custom int spatial:Row = 1
+                        custom token spatial:SourceColorSpace = "raw"
+                        custom token spatial:TargetColorSpace = "raw"
+                        custom token spatial:TextureFilterMode = "LINEAR_MIPMAP_NEAREST"
+                        custom token spatial:TextureFormat = "RGBA8"
+                        custom token spatial:TextureShape = "Texture2D"
+                        custom token spatial:TextureType = "Default"
+                        custom bool spatial:YFlip = 0
+                    }
+
+                    over "metallicTexture"
+                    {
+                        float4 inputs:fallback = (0.5, 0.5, 0.5, 1)
+                        asset inputs:file = @../../.Library/watermelon_1791902459369/0/171260287624675340.png@
+                        custom float spatial:AnisotropyLevel = 1
+                        custom int spatial:Col = 1
+                        custom float spatial:CompressionQuality = 0
+                        custom token spatial:CubeMapMode = "Auto"
+                        custom bool spatial:GenerateMipmap = 1
+                        custom token spatial:MaxSize = "MaxSize_512"
+                        custom token spatial:MipmapFilter = "Mitchell"
+                        custom token spatial:MipmapMode = "Default"
+                        custom token spatial:ResizeFilter = "Mitchell"
+                        custom int spatial:Row = 1
+                        custom token spatial:SourceColorSpace = "raw"
+                        custom token spatial:TargetColorSpace = "raw"
+                        custom token spatial:TextureFilterMode = "LINEAR_MIPMAP_NEAREST"
+                        custom token spatial:TextureFormat = "RGBA8"
+                        custom token spatial:TextureShape = "Texture2D"
+                        custom token spatial:TextureType = "Default"
+                        custom bool spatial:YFlip = 0
+                    }
+                }
+            }
+        }
+
+        def "strawberry" (
+            prepend references = @../strawberry.usdz@
+        )
+        {
+            float3[] extent = [(-0.039783895, -0.054335795, -0.042989753), (0.039783895, 0.054335795, 0.042989753)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, 0.03140712, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "strawberry"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.000008892394, 0.000008892393, 0.000008892391) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                        float inputs:emissiveIntensity = -10
+                    }
+                }
+            }
+        }
+
+        def "raspberry" (
+            prepend references = @../raspberry.usdz@
+        )
+        {
+            float3[] extent = [(-0.040744957, -0.00016444921, -0.04219012), (0.04074495, 0.0990534, 0.04219012)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.023955967, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "raspberry_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "pretzel" (
+            prepend references = @../pretzel.usdz@
+        )
+        {
+            float3[] extent = [(-0.02264306, 0.00003065169, -0.074745595), (0.030205354, 0.123541944, 0.075820565)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.8791758, 0, -0.47649768, 0) (
+                customData = {
+                    float3 euler = (0, -56.913815, 0)
+                }
+            )
+            float3 xformOp:scale = (0.8, 0.8, 0.8)
+            float3 xformOp:translate = (0.0060463697, -0.026648406, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "pretzel"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "pear" (
+            prepend references = @../pear.usdz@
+        )
+        {
+            float3[] extent = [(-0.04183005, 0, -0.041830048), (0.04183005, 0.12244351, 0.041830048)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.44596404, 0.073495574, -0.880156, -0.14505109) (
+                customData = {
+                    float3 euler = (-10.940086, -124.78656, -15.28021)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.012875985, -0.027660869, -0.01779245)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "pear_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "peach" (
+            prepend references = @../peach.usdz@
+        )
+        {
+            float3[] extent = [(-0.040097512, 0, -0.039732784), (0.040097512, 0.09423561, 0.039732784)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.95409006, 0.1474513, -0.25765246, -0.03981929) (
+                customData = {
+                    float3 euler = (15.120181, -31.429028, -9.056845)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.023093965, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "peach_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "orange" (
+            prepend references = @../orange.usdz@
+        )
+        {
+            float3[] extent = [(-0.04106371, 0, -0.041043997), (0.04106371, 0.08813703, 0.041043997)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.96287644, 0.26994246, 0, 0) (
+                customData = {
+                    float3 euler = (31.321684, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.016730543, -0.019574773)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "orange_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "mango" (
+            prepend references = @../mango.usdz@
+        )
+        {
+            float3[] extent = [(-0.04551787, 0, -0.059329752), (0.04551787, 0.118811965, 0.059329752)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.79608387, 0, 0.6051863, 0) (
+                customData = {
+                    float3 euler = (0, 74.4845, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.03612684, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "mango_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "loaf" (
+            prepend references = @../loaf.usdz@
+        )
+        {
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.9403552, 0.3278456, 0.08261952, -0.037725754) (
+                customData = {
+                    float3 euler = (38.522095, 9.612807, -1.228835)
+                }
+            )
+            float3 xformOp:scale = (0.8, 0.8, 0.8)
+            float3 xformOp:translate = (0.0010989159, 0.010437073, -2.9487524e-10)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "loaf_mat_PBS"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "lemon" (
+            prepend references = @../lemon.usdz@
+        )
+        {
+            float3[] extent = [(-0.03641116, 0, -0.04603437), (0.03641116, 0.09253359, 0.04603437)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.7241611, 0.35832757, -0.5263328, 0.26488817) (
+                customData = {
+                    float3 euler = (52.921715, -71.715775, 0.6124318)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.048226096, -0.0019867904, -0.007745698)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "lemon_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "grapes" (
+            prepend references = @../grapes.usdz@
+        )
+        {
+            float3[] extent = [(-0.03420344, 0, -0.04233546), (0.03420344, 0.10450667, 0.04233546)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.027738053, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "grapes_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "croissant" (
+            prepend references = @../croissant.usdz@
+        )
+        {
+            float3[] extent = [(-0.05250313, 0, -0.07971791), (0.05250313, 0.07845794, 0.07971791)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.86795086, 0.13488129, -0.42138404, -0.22561862) (
+                customData = {
+                    float3 euler = (2.5216274, -52.477364, -30.385483)
+                }
+            )
+            float3 xformOp:scale = (0.8, 0.8, 0.8)
+            float3 xformOp:translate = (0.0046406277, 0.01046351, -0.0021456191)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "croissant"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "cinnamon" (
+            prepend references = @../cinnamon.usdz@
+        )
+        {
+            float3[] extent = [(-0.06918904, -7.599592e-7, -0.07057954), (0.06560777, 0.07243327, 0.06656484)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.9395767, 0.30125463, -0.049647164, -0.1548435) (
+                customData = {
+                    float3 euler = (33.417007, -12.917315, -22.609089)
+                }
+            )
+            float3 xformOp:scale = (0.8, 0.8, 0.8)
+            float3 xformOp:translate = (0.0060463697, -0.0011227205, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "cinnamon"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "cherries" (
+            prepend references = @../cherries.usdz@
+        )
+        {
+            float3[] extent = [(-0.037790395, 0, -0.057105243), (0.037790395, 0.12011683, 0.057105243)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.65495986, 0, 0.7556637, 0) (
+                customData = {
+                    float3 euler = (0, 98.166794, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.033652563, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "cherries_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "bread" (
+            prepend references = @../bread.usdz@
+        )
+        {
+            float3[] extent = [(-0.043002583, -0.000030636787, -0.06072861), (0.043002553, 0.101264454, 0.060728602)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.3612477, 0.061954953, -0.902348, -0.2267814) (
+                customData = {
+                    float3 euler = (-21.37739, -133.08957, -17.21901)
+                }
+            )
+            float3 xformOp:scale = (0.8, 0.8, 0.8)
+            float3 xformOp:translate = (0.004232681, 0.00038456917, -0.013322573)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "bread"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "braidedBun" (
+            prepend references = @../braidedBun.usdz@
+        )
+        {
+            float3[] extent = [(-0.080273435, -0.00000776723, -0.0668256), (0.087531984, 0.04221202, 0.06752521)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.89001304, 0.39112025, -0.1888975, -0.13863376) (
+                customData = {
+                    float3 euler = (40.07794, -35.532333, -31.038774)
+                }
+            )
+            float3 xformOp:scale = (0.80000013, 0.80000013, 0.8)
+            float3 xformOp:translate = (-0.0009899642, 0.015364405, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "braided_bun"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "apple" (
+            prepend references = @../apple.usdz@
+        )
+        {
+            float3[] extent = [(-0.04713377, 0, -0.047133774), (0.04713377, 0.10673365, 0.047133774)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (1, 0, 0, 0) (
+                customData = {
+                    float3 euler = (0, 0, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.032666806, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "apple_mat_001"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+
+        def "banana" (
+            prepend references = @../banana.usdz@
+        )
+        {
+            float3[] extent = [(-0.026412245, -0.00036842376, -0.0524417), (0.026412245, 0.116449356, 0.0524417)]
+            token visibility = "inherited"
+            quatf xformOp:orient = (0.90616643, 0, 0.42292127, 0) (
+                customData = {
+                    float3 euler = (0, 50.038315, 0)
+                }
+            )
+            float3 xformOp:scale = (1, 1, 1)
+            float3 xformOp:translate = (0.0060463697, -0.027738053, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "Materials"
+            {
+                over "banana"
+                {
+                    over "PreviewSurface"
+                    {
+                        color3f inputs:emissiveColor = (0.012983033, 0.012983032, 0.012983028) (
+                            colorSpace = "lin_srgb"
+                        )
+                        color3f inputs:emissiveColor.connect = None
+                    }
+                }
+            }
+        }
+    }
+}
+
