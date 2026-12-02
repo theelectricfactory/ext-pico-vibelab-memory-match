@@ -239,7 +239,9 @@ internal class Wall private constructor(
         latest = state
         if (state.difficulty != builtDifficulty || state.deck != builtDeck) rebuild(state)
         if (rebuilding?.isActive == true) return
-        setInteractive(state.phase == Phase.Playing || state.phase == Phase.Locked)
+        // Not while the round is paused either: the settings or the question before leaving stand in
+        // front of the wall then.
+        setInteractive((state.phase == Phase.Playing || state.phase == Phase.Locked) && !state.isPaused)
         cards.forEach { card ->
             card.show(state.cards.getOrNull(card.index))
         }
@@ -249,8 +251,8 @@ internal class Wall private constructor(
     private fun sparkle(card: Card) = effects.sparkle(card.entity, scope, comboIntensity(latest.streak))
 
     /**
-     * The cards only take taps during a round, and not while the wall is building. In the menu and on
-     * the win screen a panel stands in front of the wall, and the system gives a tap to an
+     * The cards only take taps during a round that is not paused, and not while the wall is building.
+     * In the menu, on the win screen and in a paused round a panel stands in front of the wall, and the system gives a tap to an
      * interactable 3D entity ahead of a 2D panel that is nearer — so the cubes behind would swallow
      * every tap meant for the panel's buttons. The hover highlight needs the card to be interactable
      * too, so a cube behind a panel does not light up under the controller either.
