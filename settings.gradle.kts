@@ -31,4 +31,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "memorymatch"
 include(":app")
-include(":editor-asset")

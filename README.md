@@ -4,6 +4,10 @@
 
 Memory Match is a mixed-reality memory game for PICO headsets. A wall of 3D cubes floats in front of the player; each cube hides an object, and the goal is to find every pair as fast as possible. It offers three difficulty levels (6, 10 and 18 pairs), personal best times, combo effects, music and sound effects, English and Simplified Chinese, and an optional gradient backdrop that can be switched on in Settings.
 
+The first launch opens on a short How to play screen. During a round, Settings or Quit pause the clock until the player comes back. Quitting always asks for confirmation first. The language, the separate music and effects volumes, the backdrop and the best time for each level are saved on the device.
+
+Memory Match is made to be published on **PICO VibeLab**.
+
 ## Tech Stack
 
 ### Platform
@@ -21,14 +25,14 @@ Memory Match is a mixed-reality memory game for PICO headsets. A wall of 3D cube
   - `com.pico.spatial.ui:platform`: the Stage launch activity, Stage navigation and dp-to-meter conversion.
   - `com.pico.spatial.ui:foundation`: the app entry point, `SpatialView` with its attachment panels, 3D tap gestures, hover effect, controller haptics and depth offsets.
   - `com.pico.spatial.ui:design`: `PicoTheme`, text and icons for the panels.
-- Spatial Editor: the 3D scene (the cube and the objects) is authored in the Spatial Editor project in `editor-asset/` and packed into the APK at build time by the `com.pico.spatial.tools` Gradle plugin 6.2.2.
+- Spatial Editor: the 3D scene (the cube and the objects) is authored in the Spatial Editor project in `editor-asset/`. It is already packed into `app/src/main/assets/editor-asset.bundle`, so building the app does not need Spatial Editor.
 
 ### Build
 
 | Tool | Version |
 |---|---|
 | Gradle | 8.13 (wrapper included) |
-| Android Gradle Plugin | 8.11.2 |
+| Android Gradle Plugin | 8.13.2 |
 | Java (source / target) | 11 |
 | compileSdk / minSdk / targetSdk | 35 / 35 / 35 |
 | ABI | `arm64-v8a` |
@@ -43,28 +47,38 @@ Claude Opus 5.5 (Anthropic).
 
 ## Requirements and Setup
 
-- PICO Spatial SDK 6.2 installed, including the Spatial Editor 6.2.
 - JDK 17 or newer, required to run the Android Gradle Plugin 8.x (the code itself targets Java 11).
 - Android SDK with API level 35.
 - A PICO headset running PICO OS 6, or the PICO emulator.
 - Recommended: the PICO CLI (`npm install -g @picoxr/pico-cli`), to run the PICO emulator and install the app on a headset or emulator.
 
-Create a `local.properties` file in the project root with the paths of your Android SDK and of the PICO SDK root (the Spatial Editor module needs the latter to pack the 3D scene):
+The PICO Spatial SDK libraries are downloaded by Gradle from public Maven repositories. Create a `local.properties` file in the project root with the path of your Android SDK:
 
 ```properties
 sdk.dir=/path/to/Android/sdk
-spatial.tools.dir=/path/to/PICO/sdk
 ```
 
-On macOS these are usually `~/Library/Android/sdk` and `~/Library/PICO/sdk`.
+On macOS this is usually `~/Library/Android/sdk`.
+
+The app asks for no Android permissions.
 
 ## Build
+
+For testing, build a debug APK:
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. A release build needs its own signing configuration.
+It is written to `app/build/outputs/apk/debug/app-debug.apk`, signed with the Android debug key, ready to install on a headset or the emulator.
+
+For publishing, build a release APK:
+
+```bash
+./gradlew assembleRelease
+```
+
+It is written to `app/build/outputs/apk/release/app-release-unsigned.apk`. The project has no release signing configuration: PICO signs the APK when it publishes the app.
 
 ## Project Structure
 
@@ -75,5 +89,7 @@ app/                     The application module
   src/main/java/.../platform/  Application and launch activity
   src/main/java/.../theme/     PicoTheme wrapper and fonts
   src/main/res/                Strings (English and Chinese), fonts, icons, logo, sounds and music
-editor-asset/            Spatial Editor project with the 3D scene, packed into the APK at build time
+  src/main/assets/             The packed 3D scene (editor-asset.bundle)
+editor-asset/            Spatial Editor project with the 3D scene (not part of the Gradle build)
+licenses/                Licenses of the fonts the app uses
 ```

@@ -31,3 +31,4 @@ output-metadata.json
 
 # Spatial Editor generated files
 editor-asset/src/main/res3d/SpatialPackContent/Logs/
+editor-asset/src/main/res3d/SpatialPackContent/UserSettings/

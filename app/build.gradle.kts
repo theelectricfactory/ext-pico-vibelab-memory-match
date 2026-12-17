@@ -9,11 +9,12 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.pico.theelectricfactory.vibelab.memorymatch"
+        // Never change it: the store identifies the app by it. See CLAUDE.md.
+        applicationId = "com.theelectricfactory.vibelab.memorymatch"
         minSdk = 35
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 1
+        versionName = "1.0"
 
         ndk { abiFilters.add("arm64-v8a") }
     }
@@ -29,7 +30,7 @@ android {
     }
 
     androidResources {
-        // Without this the packed Spatial Editor bundle cannot be loaded at runtime.
+        // Without this the packed Spatial Editor bundle in assets/ cannot be loaded at runtime.
         noCompress += listOf(".bundle")
     }
     compileOptions {
@@ -50,7 +51,6 @@ dependencies {
     implementation(libs.platform)
     implementation(libs.foundation)
     implementation(libs.design)
-    implementation(project(":editor-asset"))
 }
 
 // Load-bearing: SpatialUI ships its own fork of compose.ui / compose.foundation under
